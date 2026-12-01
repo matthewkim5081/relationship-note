@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직접판매 성공 방법론</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,0.10);
+  --s1:#257de0; --neg:#ec4647; --mid:#efefef; --midInk:#191919;
+  --o1:#84b9f3; --o2:#6aabf1; --o3:#519ced; --o4:#338ced; --o5:#257de0; --o6:#2370cd; --o7:#1b64be; --o8:#1757ac;
+  --good:#006c10; --bad:#c0302f; --chipbg:#f1f5fb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+    --s1:#338ced; --neg:#eb6263; --mid:#383838; --midInk:#efefef;
+    --good:#53c556; --bad:#eb6263; --chipbg:#1f2733;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,0.10);
+  --s1:#338ced; --neg:#eb6263; --mid:#383838; --midInk:#efefef;
+  --good:#53c556; --bad:#eb6263; --chipbg:#1f2733;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  line-height:1.6;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+header h1{font-size:28px;line-height:1.3;margin:0 0 8px}
+header p.lede{color:var(--ink2);margin:0 0 16px;max-width:760px}
+h2{font-size:20px;margin:48px 0 6px}
+h2 + .sub{color:var(--ink2);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:16px}
+.card .cap{color:var(--ink2);font-size:13px;margin:0 0 14px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.tile .v{font-size:30px;font-weight:700;line-height:1.2}
+.tile .k{color:var(--ink2);font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--chipbg);color:var(--ink2);margin-left:4px;vertical-align:2px;white-space:nowrap}
+.legendrow{display:flex;flex-wrap:wrap;gap:6px}
+.legendrow .tag{margin:0;font-size:12px}
+.src{color:var(--ink2);font-size:12px;margin-top:10px}
+.src a{color:var(--ink2)}
+/* waffle */
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:520px}
+.waffle i{aspect-ratio:1;border-radius:50%;background:var(--mid);display:block}
+.waffle i.on{background:var(--s1)}
+.wlegend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-top:10px;flex-wrap:wrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0;margin-right:5px}
+/* hbar */
+.hbar{display:grid;grid-template-columns:minmax(96px,170px) 1fr;gap:10px 12px;align-items:center}
+.hbar .lab{font-size:13px;color:var(--ink);text-align:right}
+.hbar .track{position:relative;height:22px;border-left:1px solid var(--axis)}
+.hbar .bar{height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.hbar .bar.dim{opacity:.45}
+.hbar .val{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;white-space:nowrap;padding-left:6px;font-variant-numeric:tabular-nums}
+/* stacked */
+.stack{display:flex;gap:2px;height:34px;border-radius:4px;overflow:hidden}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff}
+.stack .n{background:var(--neg)} .stack .m{background:var(--mid);color:var(--midInk)} .stack .p{background:var(--s1)}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--grid)}
+.steps li:first-child{border-top:0}
+.steps .no{width:30px;height:30px;border-radius:50%;background:var(--s1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.steps .no.x{background:var(--mid);color:var(--midInk)}
+.steps b{display:block}
+.steps q{display:block;color:var(--ink2);quotes:"“" "”"}
+/* tiers */
+.tier{border-radius:12px;padding:16px;border:1px solid var(--border);background:var(--surface);position:relative;overflow:hidden}
+.tier::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+.tier.a::before{background:var(--o8)} .tier.b::before{background:var(--o5)} .tier.c::before{background:var(--o1)}
+.tier .big{font-size:22px;font-weight:700}
+.tier dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.tier dt{color:var(--ink2)}
+.tier dd{margin:0}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.pipe div{padding:10px 6px;text-align:center;font-size:12px;line-height:1.3;color:#fff;font-weight:600}
+.pipe div:first-child{border-radius:6px 0 0 6px} .pipe div:last-child{border-radius:0 6px 6px 0}
+.pipe span{display:block;font-size:16px}
+@media (max-width:640px){
+  .pipe{grid-template-columns:repeat(4,1fr)}
+  .pipe div{border-radius:6px!important}
+}
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink2);font-weight:600;white-space:nowrap}
+td.day{font-weight:700;white-space:nowrap}
+tr.rest td{color:var(--ink2)}
+.dont{color:var(--bad)} .do{color:var(--good)}
+.mark{font-weight:700;margin-right:4px}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer;color:var(--ink2)}
+.key{font-size:17px;font-weight:600;line-height:1.5;border-left:4px solid var(--s1);padding:4px 0 4px 14px;margin:20px 0}
+ul.tight{margin:6px 0 0;padding-left:20px} ul.tight li{margin:3px 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px;z-index:9}
+[data-tip]{cursor:default}
+[data-tip]:focus{outline:2px solid var(--s1);outline-offset:2px}
+.themebtn{float:right;font:inherit;font-size:12px;background:var(--surface);color:var(--ink2);border:1px solid var(--border);border-radius:999px;padding:4px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <button class="themebtn" id="themebtn" type="button">테마 전환</button><a href="index.html" class="themebtn" style="text-decoration:none;margin-right:6px">관계 노트 앱 →</a>
+  <h1>관계를 지키는 부부가 오래 남는다</h1>
+  <p class="lede">직접판매·네트워크 마케팅·개인 플랫폼 비즈니스 관련 책과 논문 조사 요약. 오래 남는 사람은 말을 잘하는 사람이 아니라 <b>목적을 먼저 밝히고, 질문하고 들으며, 정해진 시간에 정해진 행동을 반복하고, 거절을 관계에 대한 판정으로 받아들이지 않는 사람</b>이었습니다.</p>
+  <div class="legendrow" aria-label="근거 강도 표기">
+    <span class="tag">연구: 논문·메타분석</span><span class="tag">공식통계</span><span class="tag">법령</span><span class="tag">조사: 비영리 설문</span><span class="tag">회사 공시</span><span class="tag">도서·실무: 검증 없음</span><span class="tag">일화</span><span class="tag">추론: 적용 제안</span>
+  </div>
+</header>
+
+<!-- 1. 현실 -->
+<h2>1. 경기장의 크기부터: 수당 0원이 84%</h2>
+<p class="sub">공정위 2025년도 다단계판매 정보공개(2026-07 발표) <span class="tag">공식통계</span></p>
+
+<div class="grid g4">
+  <div class="tile"><div class="v">695만 명</div><div class="k">등록 판매원 (112개사)</div></div>
+  <div class="tile"><div class="v">15.9%</div><div class="k">수당을 1원이라도 받은 사람</div></div>
+  <div class="tile"><div class="v">53.2%</div><div class="k">상위 1% 미만(10,958명)이 가져간 수당 몫</div></div>
+  <div class="tile"><div class="v">137만 원</div><div class="k">수령자 1인당 연평균 (비용 차감 전, 월 약 11만 원)</div></div>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h3>등록 판매원 200명이 있다면</h3>
+    <p class="cap">점 하나 = 판매원 1명. 수당 수령 약 32명(15.9%)</p>
+    <div class="waffle" id="waffle" role="img" aria-label="200명 중 약 32명만 수당 수령"></div>
+    <div class="wlegend"><span><i class="sw" style="background:var(--s1)"></i>수당 수령 15.9%</span><span><i class="sw" style="background:var(--mid);outline:1px solid var(--axis)"></i>수당 0원 84.1%</span></div>
+  </div>
+  <div class="card">
+    <h3>수령자 구간별 연평균 수당</h3>
+    <p class="cap">수당을 받은 사람만 대상. 같은 축(만 원)</p>
+    <div class="hbar" id="bracket"></div>
+    <details><summary>표로 보기</summary>
+      <table><tr><th>구간</th><th>연평균 수당</th></tr>
+      <tr><td>상위 1% 미만</td><td>7,342만 원</td></tr><tr><td>상위 1–6%</td><td>758만 원</td></tr>
+      <tr><td>상위 6–30%</td><td>84만 원</td></tr><tr><td>하위 70%</td><td>8.6만 원</td></tr></table>
+    </details>
+  </div>
+</div>
+
+<div class="card">
+  <h3>MLM 경험자 601명의 결과 <span class="tag">조사</span></h3>
+  <p class="cap">AARP 재단 2018. 손실 · 본전 · 이익</p>
+  <div class="stack" role="img" aria-label="손실 47%, 본전 27%, 이익 25%">
+    <div class="n" style="flex:47" data-tip="손실 47%" tabindex="0">손실 47%</div>
+    <div class="m" style="flex:27" data-tip="본전 27%" tabindex="0">본전 27%</div>
+    <div class="p" style="flex:25" data-tip="이익 25%" tabindex="0">이익 25%</div>
+  </div>
+  <p class="key" style="font-size:15px">주당 근무시간은 수익과 r=0.27로 상관했는데, <b>손실 규모와도 똑같이 r=0.27</b>로 상관했습니다. 더 열심히, 더 많이 쓰면 결과의 폭이 양쪽으로 커질 뿐입니다.</p>
+  <div class="grid g3">
+    <div><b>① 월 지출 상한</b><br><span style="color:var(--ink2);font-size:13px">노력·지출과 손실이 같이 커집니다</span></div>
+    <div><b>② 본업은 기본값</b><br><span style="color:var(--ink2);font-size:13px">상위 1–6%도 연 758만 원(월 약 63만 원)</span></div>
+    <div><b>③ 이탈이 기본값</b><br><span style="color:var(--ink2);font-size:13px">영국 연구의 연간 이탈률 약 100% <span class="tag">연구</span></span></div>
+  </div>
+  <p class="src">참고: 암웨이 미국 2022 공시 평균 연 $852 <span class="tag">회사</span> · 한국 첫 크라운 주재오·박경자 부부도 부업으로 4년, 수입이 월급의 10배가 된 뒤 퇴사 <span class="tag">일화</span></p>
+</div>
+
+<!-- 2. 성공자 -->
+<h2>2. 성공자를 가르는 것: 성격보다 성취지향과 버티는 해석</h2>
+<p class="sub">영업 성과 메타분석 <span class="tag">연구</span></p>
+<div class="card">
+  <h3>무엇이 영업 성과와 연결되나 (상관계수 r)</h3>
+  <p class="cap">여러 연구의 대표 수치를 한 축에 놓은 비교입니다. 연구마다 측정 대상이 달라 대략적인 크기만 보세요.</p>
+  <div class="hbar" id="corr"></div>
+  <details><summary>표로 보기</summary>
+    <table><tr><th>요인</th><th>r</th><th>출처</th></tr>
+    <tr><td>성취지향(성실성) → 실제 매출</td><td>.41</td><td>Vinchur 외 1998</td></tr>
+    <tr><td>주도성·자기주장 → 실제 매출</td><td>.26</td><td>Vinchur 외 1998</td></tr>
+    <tr><td>상대가 "경청받았다" 느낌 → 성과</td><td>.21</td><td>Kluger 외 메타분석</td></tr>
+    <tr><td>고객지향성 → 성과</td><td>≈.15</td><td>Jaramillo 외 2007</td></tr>
+    <tr><td>인지능력(똑똑함) → 실제 매출</td><td>.04</td><td>Vinchur 외 1998</td></tr></table>
+  </details>
+</div>
+<div class="grid g3">
+  <div class="tile"><b>역할 명확성</b><p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">"이번 주 접촉 20건"처럼 지금 뭘 해야 하는지 아는 것이 가장 강한 예측 변수 중 하나. 엔지니어에게 유리한 결과입니다.</p></div>
+  <div class="tile"><b>낙관성 · 그릿</b><p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">더 파는 힘보다 <b>그만두지 않는 힘</b>. 거절은 "지금 이 사람에게 맞지 않는구나"로 해석하고 다음 사람에게.</p></div>
+  <div class="tile"><b>과유불급</b><p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">고객지향과 감정 자신감은 지나쳐도 성과가 떨어집니다. 상대가 관심 없으면 물러서기.</p></div>
+</div>
+
+<!-- 3. 초대 -->
+<h2>3. 목적을 먼저 밝히는 초대 8단계</h2>
+<p class="sub">Eric Worre <i>Go Pro</i>의 8단계를 정직하게 고쳐 쓴 버전 <span class="tag">도서·실무</span> <span class="tag">추론</span></p>
+<div class="grid g2">
+  <div class="card">
+    <ol class="steps">
+      <li><span class="no">1</span><div><b>짧게 요점만</b><q>길게 붙잡진 않을게. 너한테 꼭 직접 말하고 싶은 게 있어서.</q></div></li>
+      <li><span class="no">2</span><div><b>사실에 근거한 칭찬</b><q>넌 새로운 거 볼 때 장단점을 제일 정확하게 따지잖아.</q></div></li>
+      <li><span class="no">3</span><div><b>목적 공개 + 거절할 자유</b><q>나 요즘 아내랑 암웨이 사업을 하고 있어. 관심 없으면 편하게 말해도 돼. 우리 사이는 그대로야.</q></div></li>
+      <li><span class="no">4</span><div><b>허락을 묻는 질문</b><q>혹시 정리된 15분짜리 영상 하나 보내도 괜찮을까?</q></div></li>
+      <li><span class="no">5</span><div><b>시간 약속</b><q>언제쯤 볼 수 있을 것 같아? 목요일 저녁 괜찮아?</q></div></li>
+      <li><span class="no">6</span><div><b>재확인</b><q>그럼 금요일 저녁 8시쯤 전화하면 그땐 봤겠지?</q></div></li>
+      <li><span class="no">7</span><div><b>연락 방법 확정</b><q>카톡이 편해, 전화가 편해?</q></div></li>
+      <li><span class="no">8</span><div><b>마무리</b><q>고마워. 금요일에 얘기하자.</q></div></li>
+      <li><span class="no x">✕</span><div><b>거절했을 때</b><q>알려줘서 고마워. 다음 주 모임에서 보자.</q><span style="font-size:13px;color:var(--ink2)">자료를 억지로 건네지 않고, 이 사람은 C층으로 옮겨 일상 접촉만 유지</span></div></li>
+    </ol>
+  </div>
+  <div>
+    <div class="card">
+      <h3>왜 목적을 먼저 밝히나 <span class="tag">연구</span></h3>
+      <ul class="tight">
+        <li>사람은 상대의 숨은 동기를 추론하고, 조작 의도를 느끼면 그 사람을 낮게 평가합니다 (설득지식모형).</li>
+        <li>친구 → 사업 관계로 바뀔 때의 갈등이 그 반대보다 큽니다 (직접판매원 685명).</li>
+        <li>"반드시", "지금 안 하면 손해" 같은 강요 표현은 반발심을 키웁니다.</li>
+        <li>거절한 사람의 <b>60%는 사기라고 생각</b>했고, 그만둔 이유 1위는 "지인 권유가 어색해서"(39%) <span class="tag">조사</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>설명은 짧게, 복제되게</h3>
+      <ul class="tight">
+        <li>Big Al: 상대가 먼저 "그거 어떻게 하는 건데?"라고 묻기 전에는 설명하지 않기</li>
+        <li>Don Failla: 냅킨에 그림 몇 개로 1분 안에 설명하기</li>
+        <li>긴 슬라이드는 파트너가 따라 할 수 없어 복제 원칙과 충돌 <span class="tag">추론</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4. 화법 말투 외모 -->
+<h2>4. 화법 · 말투 · 외모</h2>
+<div class="grid g3">
+  <div class="card">
+    <h3>화법: 이어받는 질문 <span class="tag">연구</span></h3>
+    <ul class="tight">
+      <li>질문이 많을수록 호감 상승. 효과는 주로 <b>후속 질문</b>("그래서 어떻게 됐어?")에서 나옴</li>
+      <li>내가 절반 넘게 말하고 있으면 위험 신호 (업계 데이터: 말하기 43 : 듣기 57)</li>
+      <li>설명 뒤엔 결론 재촉 대신 "어떤 부분이 제일 와닿았어?"</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>말투: 평소 그대로 <span class="tag">연구</span> <span class="tag">추론</span></h3>
+    <ul class="tight">
+      <li>한국어 존댓말·반말은 친한 정도를 표시합니다. 말투를 바꾸면 관계가 다시 정의됩니다.</li>
+      <li>반말하던 친구에게 갑자기 존댓말 '영업 말투'를 쓰면 "친구 → 판매자" 신호</li>
+      <li>말 속도·억양 연출의 근거는 약함 (21명 탐색 연구뿐)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>외모: 반 단계 단정하게 <span class="tag">연구</span></h3>
+    <ul class="tight">
+      <li>신뢰 판단은 얼굴을 본 지 0.1초 안에 일어남</li>
+      <li>더 부유해 보이는 옷 → 유능함 평가 약 2점 상승 (10점 만점)</li>
+      <li>명품·성공 과시는 "나를 이용하려나?" 의심을 키울 수 있음 <span class="tag">추론</span></li>
+      <li>권고: <b>상대와 장소보다 반 단계 단정하고 깨끗하게</b></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 5. 명단 -->
+<h2>5. 111명은 세 층으로, '다음 연락일'로 관리</h2>
+<p class="sub">Dunbar 관계 층 연구 기반 <span class="tag">연구</span> · 운영 방식은 <span class="tag">추론</span></p>
+<div class="grid g3">
+  <div class="tier a"><div class="big">A 핵심 · 10–15명</div><dl>
+    <dt>기준</dt><dd>점수 상위, 관심 표명, 기존 고객</dd>
+    <dt>주기</dt><dd>주 1회 가벼운 접촉, 월 1회 깊은 대화</dd>
+    <dt>방식</dt><dd>통화 · 만남 · 함께하는 활동</dd></dl></div>
+  <div class="tier b"><div class="big">B 따뜻함 · 30–40명</div><dl>
+    <dt>기준</dt><dd>중간 점수, 관계 양호</dd>
+    <dt>주기</dt><dd>2–3주에 1회</dd>
+    <dt>방식</dt><dd>카톡 1:1 개인화 메시지 + 콘텐츠</dd></dl></div>
+  <div class="tier c"><div class="big">C 유지 · 50–60명</div><dl>
+    <dt>기준</dt><dd>낮은 점수, 소원함, 사업 얘기 싫어함, 거절한 사람</dd>
+    <dt>주기</dt><dd>1–2개월에 1회</dd>
+    <dt>방식</dt><dd>생일 · 근황 반응</dd></dl></div>
+</div>
+
+<div class="card">
+  <h3>파이프라인 단계 (0–7)</h3>
+  <p class="cap">시트에 단계 칸을 두고, 접촉할 때마다 갱신</p>
+  <div class="pipe" role="list">
+    <div role="listitem" style="background:var(--o1);color:#0b0b0b"><span>0</span>명단</div>
+    <div role="listitem" style="background:var(--o2);color:#0b0b0b"><span>1</span>재연결</div>
+    <div role="listitem" style="background:var(--o3);color:#0b0b0b"><span>2</span>니즈 대화</div>
+    <div role="listitem" style="background:var(--o4)"><span>3</span>정보·체험</div>
+    <div role="listitem" style="background:var(--o5)"><span>4</span>첫 구매</div>
+    <div role="listitem" style="background:var(--o6)"><span>5</span>재구매</div>
+    <div role="listitem" style="background:var(--o7)"><span>6</span>소개자</div>
+    <div role="listitem" style="background:var(--o8)"><span>7</span>사업 파트너</div>
+  </div>
+  <p style="margin:16px 0 0;font-size:13px"><b>시트 필드:</b> 이름 · 관계 경로 · 층 · 점수 4항목 · 단계 · 관계 온도(1–5) · 관심도(1–5) · 마지막 접촉일 · <b>다음 접촉일 = 마지막 접촉일 + 층별 주기</b> · 다음 행동 한 줄 · 핫버튼(<b>상대가 직접 말한 것만</b>) · 담당(남편/아내) · 선호 채널 · 메모</p>
+  <p class="src">기존 4가지 점수는 "좋은 사람 순위"가 아니라 층과 우선순위를 정하는 데만 쓰기. 친구 관계는 접촉과 함께하는 활동이 줄면 가족보다 훨씬 빨리 식습니다 (Roberts & Dunbar 2011) <span class="tag">연구</span></p>
+</div>
+
+<div class="card">
+  <h3>그룹별 접근</h3>
+  <div class="tw"><table>
+    <tr><th>그룹</th><th>첫 접근</th><th>피할 것</th></tr>
+    <tr><td><b>가족</b></td><td>목적을 밝힌 직접 초대 + "요즘 제일 원하는 게 뭐야?"</td><td class="dont">명절 모임에서 공개적으로 설명</td></tr>
+    <tr><td><b>교회 · IVF</b></td><td>제품 경험 공유부터, "먼저 주는" 태도</td><td class="dont">예배·소그룹·수련회 자리를 초대 기회로 쓰기 (반드시 1:1로)</td></tr>
+    <tr><td><b>직장 동료 (동급·외부)</b></td><td>간접 방식: "이거 같이 좀 검토해 줄래?" (엔지니어에게는 데이터 중심)</td><td class="dont">근무 시간 · 사내 메신저</td></tr>
+    <tr><td><b>부하 직원</b></td><td><b>권유하지 않음.</b> 먼저 물어 올 때만 답하고 아내·업라인에게 연결</td><td class="dont">직접 초대, 반복 언급</td></tr>
+    <tr><td><b>이웃</b></td><td>생활 정보 · 제품 체험 중심의 가벼운 접촉</td><td class="dont">반복 권유</td></tr>
+  </table></div>
+  <p class="src">부하 직원 항목은 윤리 판단 <span class="tag">추론</span>. 공정위 2025-12 추천·보증 안내서는 고용·친족 관계를 경제적 이해관계로 명시</p>
+</div>
+
+<!-- 6. 주간 리듬 -->
+<h2>6. 평일 저녁 2시간을 요일별 고정 작업으로</h2>
+<p class="sub">"만약 X면 Y를 한다" 실행 의도의 효과 d=0.65 (94개 검증, 8,000명+) <span class="tag">연구</span> · 아래 리듬은 <span class="tag">추론</span></p>
+<div class="card">
+  <div class="tw"><table>
+    <tr><th>요일</th><th>19:00–20:00</th><th>20:00–21:00</th><th>낮 (아내)</th></tr>
+    <tr><td class="day">월</td><td>이번 주 연락 대상 확정(시트 필터), A층 통화 1–2건</td><td>콘텐츠 2–3건 초안</td><td>A층 만남·통화</td></tr>
+    <tr><td class="day">화</td><td>B층 카톡 5–7건 (개인화 한 줄 + 콘텐츠)</td><td>체험·관심자 후속 연락</td><td>즉시 응답, 체험 지원</td></tr>
+    <tr><td class="day">수</td><td>제품·사업 공부</td><td>블로그 1건 (제목에 광고 표시)</td><td>B층 안부</td></tr>
+    <tr><td class="day">목</td><td>B·C층 비동기 접촉 (생일, 근황)</td><td>관심자 상담 (통화·줌)</td><td>관심자 만남</td></tr>
+    <tr class="rest"><td class="day">금</td><td>쉬는 날 또는 밀린 일</td><td>쉼</td><td>자유</td></tr>
+    <tr><td class="day">토</td><td>A층과 함께하는 활동 · 홈파티</td><td>시트 업데이트</td><td>함께</td></tr>
+    <tr><td class="day">일</td><td>가족과 교회</td><td><b>20:00 부부 주간 리뷰 15분</b></td><td>함께</td></tr>
+  </table></div>
+</div>
+<div class="grid g2">
+  <div class="card">
+    <h3>주간 행동 목표 (결과가 아니라 행동으로)</h3>
+    <div class="grid g4" style="grid-template-columns:repeat(4,1fr)">
+      <div><div style="font-size:24px;font-weight:700">20</div><div style="font-size:12px;color:var(--ink2)">개인화 접촉</div></div>
+      <div><div style="font-size:24px;font-weight:700">3</div><div style="font-size:12px;color:var(--ink2)">깊은 대화</div></div>
+      <div><div style="font-size:24px;font-weight:700">3</div><div style="font-size:12px;color:var(--ink2)">콘텐츠</div></div>
+      <div><div style="font-size:24px;font-weight:700">2</div><div style="font-size:12px;color:var(--ink2)">새 이름 추가</div></div>
+    </div>
+    <p class="src">『킵고잉』: "영원히 할 수 있는 수준"에서 시작해 4주마다 조정 <span class="tag">도서·실무</span></p>
+  </div>
+  <div class="card">
+    <h3>냉장고에 붙일 문장 3개</h3>
+    <ul class="tight">
+      <li>평일 19시 설거지가 끝나면 '오늘 연락' 필터를 열고 3명에게 개인화 카톡을 보낸다.</li>
+      <li>상대가 "요즘 피곤해"라고 하면 효능 얘기 대신 생활 습관 질문 2개를 하고 핫버튼 칸에 적는다.</li>
+      <li>일요일 20시가 되면 접촉 수, 단계 이동, 다음 주 A층 일정을 15분 동안 함께 본다.</li>
+    </ul>
+    <p class="src">부부 공동사업은 일·가정 경계가 흐려지기 쉬움 (Marshack 1994) <span class="tag">연구</span> → 저녁 식탁과 아이 시간엔 사업 얘기 금지</p>
+  </div>
+</div>
+
+<!-- 7. SNS -->
+<h2>7. 개인 플랫폼: 첫 줄 광고 표시 + 효능 표현 금지</h2>
+<p class="sub">주고, 주고, 주고, 요청하기. 카톡은 서너 번 중 한 번 미만만 제안 <span class="tag">도서·실무</span> · 처음엔 카톡 1:1 + 인스타 또는 블로그 하나만</p>
+<div class="card">
+  <div class="tw"><table>
+    <tr><th>상황</th><th>쓰지 말 것</th><th>바꿔 쓸 것</th></tr>
+    <tr><td><b>SNS 첫 줄</b></td><td class="dont"><span class="mark">✕</span>표시 없이 후기만 올림</td><td class="do"><span class="mark">✓</span>"[광고] 저는 한국암웨이 사업자로, 구매 시 경제적 이익을 받습니다."</td></tr>
+    <tr><td><b>건강기능식품</b></td><td class="dont"><span class="mark">✕</span>"먹고 혈압이 내려갔어요", "당뇨에 좋아요", "아토피가 나았어요"</td><td class="do"><span class="mark">✓</span>식약처 인정 기능성 문구 그대로 + "우리 가족 아침 루틴 이야기"</td></tr>
+    <tr><td><b>사업 소개</b></td><td class="dont"><span class="mark">✕</span>"월 300 버는 부업"</td><td class="do"><span class="mark">✓</span>"공정위 자료로는 수당 받는 사람 평균이 연 137만 원이야. 우리는 본업 유지하면서 길게 보고 있어."</td></tr>
+    <tr><td><b>파트너 후원</b></td><td class="dont"><span class="mark">✕</span>"처음에 이만큼은 사 둬야 해"</td><td class="do"><span class="mark">✓</span>"필요한 만큼만 써 보고 판단해. 3개월 안에는 철회도 돼."</td></tr>
+  </table></div>
+  <p class="src"><span class="tag">법령</span> 추천·보증 지침: 위반 시 관련 매출 2% 이하 또는 5억 원 이하 과징금 · 식품표시광고법: 질병 예방·치료 효능 표현과 체험기 광고 금지 · 건강기능식품 부당광고 적발 5,214건(2025.8, 역대 최다) · 방문판매법: 5만 원 초과 비용 부과 금지, 3개월 청약철회</p>
+</div>
+
+<!-- 8. 책 -->
+<h2>8. 읽을 책</h2>
+<div class="card">
+  <div class="tw"><table>
+    <tr><th>책</th><th>용도</th></tr>
+    <tr><td>Eric Worre, <i>Go Pro</i></td><td>7가지 기술, 8단계 초대</td></tr>
+    <tr><td>Don Failla, <i>The 45 Second Presentation</i></td><td>냅킨 설명, 복제할 수 있는 단순함</td></tr>
+    <tr><td>Tom Schreiter, <i>Ice Breakers!</i></td><td>허락형 질문, 상대가 먼저 묻게 하기</td></tr>
+    <tr><td>로버트 기요사키 외, 『부자 아빠의 21세기형 비즈니스』</td><td>현금흐름 사분면 (구체성 부족하다는 비판 있음)</td></tr>
+    <tr><td>버크 헤지스, 『파이프라인 우화』</td><td>잔여 소득 비유, 선물용</td></tr>
+    <tr><td>Rich DeVos, <i>Ten Powerful Phrases for Positive People</i></td><td>파트너 격려 언어 ("내가 틀렸어"가 첫 문구)</td></tr>
+    <tr><td>John Milton Fogg, <i>The Greatest Networker in the World</i></td><td>질문으로 이끌고 리더 세우기</td></tr>
+    <tr><td>Bob Burg, <i>Endless Referrals</i> / <i>The Go-Giver</i></td><td>관계용 질문, 소개 요청</td></tr>
+    <tr><td>이경희, 『한국암웨이 성공신화』 (2004)</td><td>한국 부부 리더 성공담 <span class="tag">일화</span></td></tr>
+    <tr><td>주언규, 『킵고잉』 / 자청, 『역행자』</td><td>작게 시작하고 시스템 설계</td></tr>
+    <tr><td>Austin Kleon, <i>Show Your Work!</i></td><td>매일 과정 공유, 스팸 되지 않기</td></tr>
+    <tr><td>루스 카터, 『비하인드 마케팅』</td><td><b>반대 관점</b>: 암웨이 교육 시스템 비판</td></tr>
+    <tr><td>Curtis Child, <i>Selling Friendship</i></td><td><b>반대 관점</b>: MLM이 우정을 상품화하는 방식 <span class="tag">연구</span></td></tr>
+  </table></div>
+</div>
+
+<!-- 9. 다음 -->
+<h2>9. 다음에 할 일</h2>
+<div class="grid g3">
+  <div class="tile"><b>① 한국암웨이 수당 분포 조회</b><p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">공정위 다단계판매업자 정보공개 누리집에서 회사별 조회</p></div>
+  <div class="tile"><b>② 업라인에게 받기</b><p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">현행 비즈니스 매뉴얼, 한국어판 행동규정, SNS 정책</p></div>
+  <div class="tile"><b>③ 4주 돌려보고 숫자로 확인</b><p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">접촉 수, 단계 이동, 관계 온도 변화. 이 사업이 맞는지는 그 기록이 가장 정직하게 알려 줍니다.</p></div>
+</div>
+<p class="key">가장 큰 자산은 111명 명단 자체가 아니라, 그 관계가 5년 뒤에도 살아 있는 것입니다.</p>
+<p class="src"><a href="https://github.com/matthewkim5081/relationship-note/blob/main/research/report.md">전체 보고서 (출처 링크 포함)</a> · <a href="https://github.com/matthewkim5081/relationship-note/blob/main/research/notes">조사 노트 5편</a> · <a href="index.html">관계 노트 앱으로</a></p>
+
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+(function(){
+  // waffle: 200 dots, 32 on (15.9%)
+  var w=document.getElementById('waffle');
+  for(var i=0;i<200;i++){var d=document.createElement('i');if(i<32){d.className='on';d.setAttribute('data-tip','수당 수령자');}else{d.setAttribute('data-tip','수당 0원');}w.appendChild(d);}
+
+  function bars(id,rows,max,fmt){
+    var el=document.getElementById(id);
+    rows.forEach(function(r){
+      var lab=document.createElement('div');lab.className='lab';lab.textContent=r[0];
+      var tr=document.createElement('div');tr.className='track';
+      var pct=Math.max(r[1]/max*100,0.4);
+      var b=document.createElement('div');b.className='bar'+(r[3]?' dim':'');b.style.width=pct+'%';
+      b.setAttribute('data-tip',r[0]+': '+fmt(r[1])+(r[2]?' · '+r[2]:''));b.tabIndex=0;
+      var v=document.createElement('span');v.className='val';v.textContent=fmt(r[1]);v.style.left='calc('+pct+'% + 2px)';
+      if(pct>80){v.style.left='auto';v.style.right=(100-pct)+'%';v.style.color='#fff';v.style.paddingRight='8px';}
+      tr.appendChild(b);tr.appendChild(v);el.appendChild(lab);el.appendChild(tr);
+    });
+  }
+  bars('bracket',[['상위 1% 미만',7342,'10,958명'],['상위 1–6%',758,'월 약 63만 원'],['상위 6–30%',84],['하위 70%',8.6]],7342,
+    function(x){return (x>=100?x.toLocaleString('ko-KR'):x)+'만 원';});
+  bars('corr',[['성취지향 → 매출',.41,'Vinchur 1998'],['주도성 → 매출',.26,'Vinchur 1998'],['경청받는 느낌 → 성과',.21,'Kluger 메타분석'],['고객지향 → 성과',.15,'Jaramillo 2007'],['똑똑함 → 매출',.04,'Vinchur 1998',true]],.5,
+    function(x){return 'r = '+x.toFixed(2).replace(/^0/,'');});
+
+  // tooltip
+  var tip=document.getElementById('tip');
+  function show(e,t){tip.textContent=t;tip.style.opacity=1;}
+  document.addEventListener('mouseover',function(e){var t=e.target.closest('[data-tip]');if(t)show(e,t.getAttribute('data-tip'));});
+  document.addEventListener('mousemove',function(e){tip.style.left=Math.min(e.clientX+12,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px';});
+  document.addEventListener('mouseout',function(e){if(e.target.closest('[data-tip]'))tip.style.opacity=0;});
+  document.addEventListener('focusin',function(e){var t=e.target.closest('[data-tip]');if(!t)return;var r=t.getBoundingClientRect();tip.style.left=r.left+'px';tip.style.top=(r.bottom+6)+'px';show(e,t.getAttribute('data-tip'));});
+  document.addEventListener('focusout',function(){tip.style.opacity=0;});
+
+  // theme toggle
+  var root=document.documentElement;
+  document.getElementById('themebtn').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
