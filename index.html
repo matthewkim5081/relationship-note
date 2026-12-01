@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관계 노트</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">관계 노트 <span class="muted small">관계를 지키며 꾸준히</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="today" class="on">오늘</button>
+    <button role="tab" data-tab="list">명단</button>
+    <button role="tab" data-tab="pipe">단계</button>
+    <button role="tab" data-tab="guide">원칙</button>
+    <button role="tab" data-tab="data">데이터</button>
+  </nav>
+  <a class="small" href="guide.html" style="margin-left:auto;color:var(--accent)">조사 자료 보기 →</a>
+</header>
+
+<main class="wrap">
+  <div id="storageWarn" class="banner bad" hidden>이 브라우저에서 저장소를 쓸 수 없습니다(시크릿 창 등). 작업 내용이 저장되지 않으니 데이터 탭에서 백업 파일로 내보내세요.</div>
+
+  <!-- 오늘 -->
+  <section id="tab-today" class="tab">
+    <div id="empty" class="card" hidden>
+      <h2>시작하기</h2>
+      <p><b>데이터</b> 탭에서 명단 엑셀(.xlsx)을 불러오세요. 첫 번째 시트의 열(이름, 분류, 담당 라인, 점수, 반응·상황, 핫버튼 등)을 자동으로 읽습니다.</p>
+      <p class="muted small">명단은 이 브라우저에만 저장되고 어떤 서버로도 전송되지 않습니다.</p>
+      <button class="btn" data-goto="data">데이터 탭으로</button>
+      <button class="btn ghost" id="demoBtn">예시 데이터로 둘러보기</button>
+    </div>
+    <div id="todayBody">
+      <div class="grid g4" id="weekGoals"></div>
+      <div class="card" id="rhythm"></div>
+      <div class="card">
+        <div class="row between"><h2>오늘 연락할 사람</h2><span class="muted small" id="dueCount"></span></div>
+        <p class="muted small">다음 연락일이 오늘이거나 지난 사람. A층 → 오래 밀린 순 → 점수 순. 하루 3–5명이면 주 20건 목표를 채웁니다.</p>
+        <div id="dueList" class="plist"></div>
+        <button class="btn ghost small" id="dueMore" hidden>더 보기</button>
+      </div>
+      <div class="card">
+        <h2>이번 주 예정</h2>
+        <div id="weekList" class="plist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 명단 -->
+  <section id="tab-list" class="tab" hidden>
+    <div class="card">
+      <div class="filters">
+        <input type="search" id="q" placeholder="이름·직업·지역·메모 검색">
+        <select id="fTier"><option value="">층 전체</option><option>A</option><option>B</option><option>C</option></select>
+        <select id="fStage"><option value="">단계 전체</option></select>
+        <select id="fPath"><option value="">경로 전체</option></select>
+        <select id="fOwner"><option value="">담당 전체</option><option>남편</option><option>아내</option><option>공동</option></select>
+        <label class="chk"><input type="checkbox" id="fDue"> 연락할 때 된 사람만</label>
+        <button class="btn" id="addBtn">+ 사람 추가</button>
+      </div>
+      <div id="tierCounts" class="tiercounts"></div>
+      <div class="tw"><table class="list" id="listTable"></table></div>
+    </div>
+  </section>
+
+  <!-- 단계 -->
+  <section id="tab-pipe" class="tab" hidden>
+    <p class="muted small">단계는 상대의 상태입니다. 사람을 눌러 단계를 바꾸고, 다음 단계로 밀어붙이기보다 상대가 원할 때 움직이세요.</p>
+    <div class="pipe" id="pipe"></div>
+  </section>
+
+  <!-- 원칙 -->
+  <section id="tab-guide" class="tab" hidden>
+    <div class="grid g2">
+      <div class="card">
+        <h2>목적을 먼저 밝히는 초대 8단계</h2>
+        <ol class="steps">
+          <li><b>짧게 요점만</b><q>길게 붙잡진 않을게. 너한테 꼭 직접 말하고 싶은 게 있어서.</q></li>
+          <li><b>사실에 근거한 칭찬</b><q>넌 새로운 거 볼 때 장단점을 제일 정확하게 따지잖아.</q></li>
+          <li><b>목적 공개 + 거절할 자유</b><q>나 요즘 아내랑 암웨이 사업을 하고 있어. 관심 없으면 편하게 말해도 돼. 우리 사이는 그대로야.</q></li>
+          <li><b>허락을 묻는 질문</b><q>혹시 정리된 15분짜리 영상 하나 보내도 괜찮을까?</q></li>
+          <li><b>시간 약속</b><q>언제쯤 볼 수 있을 것 같아? 목요일 저녁 괜찮아?</q></li>
+          <li><b>재확인</b><q>그럼 금요일 저녁 8시쯤 전화하면 그땐 봤겠지?</q></li>
+          <li><b>연락 방법 확정</b><q>카톡이 편해, 전화가 편해?</q></li>
+          <li><b>마무리</b><q>고마워. 금요일에 얘기하자.</q></li>
+        </ol>
+        <p class="note"><b>거절했을 때:</b> "알려줘서 고마워. 다음 주 모임에서 보자." 자료를 억지로 건네지 않고, 그 사람은 <b>C층 + '사업 얘기 거절' 표시</b>로 옮겨 일상 접촉만 유지합니다.</p>
+      </div>
+      <div>
+        <div class="card">
+          <h2>대화 원칙</h2>
+          <ul>
+            <li><b>후속 질문</b>이 호감을 만듭니다. "그래서 어떻게 됐어?", "그때 어땠어?"</li>
+            <li>내가 절반 넘게 말하고 있으면 위험 신호입니다.</li>
+            <li>설명 뒤엔 결론을 재촉하지 말고 "어떤 부분이 제일 와닿았어?"</li>
+            <li>평소 말투(반말·존댓말) 그대로. 갑자기 '영업 말투'로 바꾸지 않기.</li>
+            <li>외모는 상대와 장소보다 반 단계 단정하게, 과시는 피하기.</li>
+            <li>상대가 먼저 "그거 어떻게 하는 건데?"라고 묻기 전에는 설명하지 않기.</li>
+            <li>핫버튼 칸에는 <b>상대가 직접 말한 것만</b> 적기.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>그룹별 접근</h2>
+          <div class="tw"><table class="plain">
+            <tr><th>그룹</th><th>첫 접근</th><th>피할 것</th></tr>
+            <tr><td>가족</td><td>목적을 밝힌 직접 초대 + "요즘 제일 원하는 게 뭐야?"</td><td class="bad-t">명절 모임에서 공개 설명</td></tr>
+            <tr><td>교회·IVF</td><td>제품 경험 공유부터, 먼저 주는 태도. 반드시 1:1</td><td class="bad-t">예배·소그룹·수련회 자리 활용</td></tr>
+            <tr><td>직장</td><td>간접 방식, 데이터 중심</td><td class="bad-t">근무 시간·사내 메신저</td></tr>
+            <tr><td>부하 직원</td><td><b>권유하지 않음</b>. 물어 올 때만 답하기</td><td class="bad-t">직접 초대, 반복 언급</td></tr>
+            <tr><td>이웃</td><td>생활 정보·체험 중심</td><td class="bad-t">반복 권유</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>메시지 점검</h2>
+      <p class="muted small">보내기 전에 붙여 넣어 보세요. 질병 효능 표현, 소득 과장, 압박 표현, SNS 광고 표시 누락을 찾아냅니다. (단어 기반 점검이라 완벽하지 않습니다.)</p>
+      <textarea id="msg" rows="5" placeholder="카톡이나 SNS에 올릴 글을 붙여 넣기"></textarea>
+      <label class="chk"><input type="checkbox" id="msgSns"> SNS 게시물 (첫 줄 광고 표시 필요)</label>
+      <div id="msgResult"></div>
+      <div class="tw"><table class="plain" style="margin-top:12px">
+        <tr><th>상황</th><th>쓰지 말 것</th><th>바꿔 쓸 것</th></tr>
+        <tr><td>SNS 첫 줄</td><td class="bad-t">표시 없이 후기만</td><td class="good-t">[광고] 저는 한국암웨이 사업자로, 구매 시 경제적 이익을 받습니다.</td></tr>
+        <tr><td>건강기능식품</td><td class="bad-t">"혈압이 내려갔어요", "당뇨에 좋아요"</td><td class="good-t">식약처 인정 기능성 문구 그대로 + 생활 루틴 이야기</td></tr>
+        <tr><td>사업 소개</td><td class="bad-t">"월 300 버는 부업"</td><td class="good-t">"공정위 자료로는 수당 받는 사람 평균이 연 137만 원이야. 우리는 길게 보고 있어."</td></tr>
+        <tr><td>파트너 후원</td><td class="bad-t">"처음에 이만큼은 사 둬야 해"</td><td class="good-t">"필요한 만큼만 써 보고 판단해. 3개월 안에는 철회도 돼."</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 데이터 -->
+  <section id="tab-data" class="tab" hidden>
+    <div class="banner">명단은 <b>이 브라우저(이 기기)</b>에만 저장됩니다. 서버로 전송되지 않습니다. 브라우저 기록을 지우면 사라질 수 있으니 <b>주 1회 백업</b>하세요. 부부가 함께 쓰려면 한 사람이 백업 파일을 내보내고 다른 기기에서 가져오세요(가져오기는 전체 교체).</div>
+    <div class="grid g2">
+      <div class="card">
+        <h2>엑셀 명단 불러오기</h2>
+        <p class="muted small">첫 번째 시트를 읽습니다. 이미 있는 이름은 기본 정보(직업·지역·점수·메모)만 갱신하고, 층·단계·연락 기록은 그대로 둡니다.</p>
+        <input type="file" id="xlsxFile" accept=".xlsx,.xls">
+        <div id="importMsg" class="small"></div>
+      </div>
+      <div class="card">
+        <h2>백업 · 공유</h2>
+        <div class="row wrapgap">
+          <button class="btn" id="expJson">백업 파일 내보내기 (.json)</button>
+          <label class="btn ghost">백업 가져오기<input type="file" id="impJson" accept=".json" hidden></label>
+          <button class="btn ghost" id="expXlsx">엑셀로 내보내기</button>
+        </div>
+        <div id="backupMsg" class="small"></div>
+      </div>
+      <div class="card">
+        <h2>층별 연락 주기 (일)</h2>
+        <div class="row wrapgap">
+          <label>A <input type="number" min="1" id="cadA" class="num"></label>
+          <label>B <input type="number" min="1" id="cadB" class="num"></label>
+          <label>C <input type="number" min="1" id="cadC" class="num"></label>
+          <button class="btn ghost" id="saveCad">저장</button>
+        </div>
+        <p class="muted small">다음 연락일 = 마지막 연락일 + 층별 주기. 사람마다 직접 날짜를 정할 수도 있습니다.</p>
+      </div>
+      <div class="card">
+        <h2>초기화</h2>
+        <p class="muted small">이 브라우저의 명단을 모두 지웁니다. 먼저 백업하세요.</p>
+        <button class="btn danger" id="wipe">모두 지우기</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 상세 -->
+<div id="drawerBg" class="drawer-bg" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-modal="true" role="dialog"></aside>
+<div id="toast" class="toast" hidden></div>
+</body>
+</html>
